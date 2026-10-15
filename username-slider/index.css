@@ -1,0 +1,20 @@
+body {
+    text-align: center;
+}
+
+#username {
+    width: 100%;
+}
+
+#preview {
+    border: 1px solid #222;
+    border-radius: 5px;
+    font-family: monospace;
+    width: 12ch;
+    padding: 3px;
+    margin: auto;
+}
+
+.none {
+    opacity: 0.5;
+}
