@@ -18,7 +18,7 @@ onmessage = async function (e) {
     }
     q2 = q1
     q1 = q0
-    q0 = queue.pop(0)
+    q0 = queue.shift()
     if (!q2) {
       i++
       continue
