@@ -66,13 +66,24 @@
     <wasm day="6" part="1"></wasm>
     <wasm day="6" part="2"></wasm>
 </details>
-<details open>
+<details>
     <summary>Day <glow>7</glow>: Laboratories</summary>
     This one ended up pretty simple; keep a target row and a source row of memory, read the line, apply the correct behaviour, and swap rows for the next line.
     <br />
     Part 2 also had a simple solution; instead of writing 1, write the number of rays the space currently represents. The count of lasers at the end can be adapted from the split count, just start with 1 and add the number of rays split when a splitter is hit.
     <wasm day="7" part="1"></wasm>
     <wasm day="7" part="2"></wasm>
+</details>
+<details open>
+    <summary>Day <glow>8</glow>: Playground</summary>
+    Always remember to use the right bit width for the operation you need, kids.
+    While writing the distance function needed for this challenge, I was using i32s. Unfortunately, numbers like 91073 exist that, when squared, overflow, resulting in mysteriously getting 91073<sup>2</sup>=3999324033 instead of 8294291329.
+    Even worse, adding together the values could overflow again. Safe to say, I was not getting anywhere near the right results until I converted to i64s before squaring.
+    <br/>
+    Once that was out of the way, the rest was a matter of creating and merging groups 1000 times and summing up the number of nodes in each group at the end.
+    <wasm day="8" part="1"></wasm>
+    For part 2, the loop just keeps connecting pairs until group 1 has all 1000 nodes in it. (This one might freeze the page for a bit.)
+    <wasm day="8" part="2"></wasm>
 </details>
 
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->

@@ -41,7 +41,8 @@ window.onload = () => {
                     new Uint8Array(wasm.exports.inputmem.buffer).set(new Uint8Array(input))
                 }
                 output.innerHTML = `<i>running...</i>`
-                await new Promise(r => setTimeout(r, 1)); // this allows the browser to show 'running...' at all
+                await new Promise(r => requestAnimationFrame(r));
+                await new Promise(r => requestAnimationFrame(r)); // this allows the browser to show 'running...' at all
                 output.innerText = wasm.exports.run()
                 output.classList.add("em")
             })().finally(() => currentlyRunning = false)

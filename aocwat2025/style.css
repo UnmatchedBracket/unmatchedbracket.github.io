@@ -58,7 +58,10 @@ button:hover:not(:active) {
     border-color: #99ff99;
 }
 
-summary {
+details:has(wasm) > summary {
     font-size: 3ch;
+}
+
+summary {
     font-weight: 600;
 }
