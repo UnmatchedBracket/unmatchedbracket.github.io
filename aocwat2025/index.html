@@ -82,8 +82,43 @@
     <br/>
     Once that was out of the way, the rest was a matter of creating and merging groups 1000 times and summing up the number of nodes in each group at the end.
     <wasm day="8" part="1"></wasm>
-    For part 2, the loop just keeps connecting pairs until group 1 has all 1000 nodes in it. (This one might freeze the page for a bit.)
+    For part 2, the loop just keeps connecting pairs until group 1 has all 1000 nodes in it.
     <wasm day="8" part="2"></wasm>
+</details>
+<details open>
+    <summary>Day <glow>9</glow>: Movie Theater</summary>
+    This one was fortunately very similar to the previous day in a lot of ways,
+    such as the reading of sets of numbers and comparing every node to every other,
+    so I was able to just strip down and tweak yesterday's code. 
+    <wasm day="9" part="1"></wasm>
+    Part 2 was significantly more challenging, and I had a couple ways I thought of to solve it:
+    <ul>
+        <li>
+            <b><glow>A</glow> - Check every tile of the polygon's border for being inside the rectangle</b>
+            <p>
+                This one is rather inefficient, but would have worked as there's no weird turns that would result in this misfiring in my input.
+            </p>
+        </li>
+        <li>
+            <b><glow>B</glow> - Check every tile of the rectangle for being in the polygon</b>
+            <p>
+                This one is somehow <i>more</i> inefficient, but would still technically work.
+            </p>
+        </li>
+        <li>
+            <b><glow>C</glow> - Make sure no line segments go inside the rectangle</b>
+            <p>
+                This one manages to be the most efficient one <i>and</i> the easiest one to do conceptually. Note that segments grazing the edge are fine - in fact, some are guaranteed because of the corners.
+            </p>
+        </li>
+    </ul>
+    Clearly, <glow>C</glow> was the way to go.
+    I also got to copy some more code over from Day 8 to keep track of what pairs I'd checked already and not check those again.
+    <br />
+    Despite being the most efficient route for checking if a selection is valid,
+    it still needs to check a <i>lot</i> of possible selections (about 48000),
+    meaning this will take about 15-30s to run. Expect the page to freeze.
+    <wasm day="9" part="2"></wasm>
 </details>
 
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
