@@ -24,13 +24,13 @@
     I do love me some cursed math. After seeing the puzzle input,
     I decided to brute-force some modulos to avoid making a lookup table.
     I ended up with <code>(((ord^2) % 2128) % 1224) / 229</code>, which cleanly maps the ASCII values of <code>roygbv</code> to 0-5.
-    <wasm day="1" part="1"></wasm>
+    <wasm day="2" part="1"></wasm>
     This one changed the problem into a counting one, since the best way to maximize distance always involves doing the same color as many times in a row as possible.
     Once a color is exhausted, the next available color walking backwards in the cycle
     maximizes distance traveled. And since the robot starts on red, starting with all red moves is best.
     <br/>
     So, I could just count how many of each color command was present, and play them back in r-v-b-g-y-o order.
-    <wasm day="1" part="2"></wasm>
+    <wasm day="2" part="2"></wasm>
 </details>
 <!-- note to self: update the star count on the index -->
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
