@@ -1,0 +1,23 @@
+<!doctype html>
+<script src="../libwabt.js"></script>
+<script type="module" src="../script.js?magicrefreshtext"></script>
+<link rel="stylesheet" href="../style.css?magicrefreshtext">
+<title>AoC WAT 2026</title>
+
+<h1><a href="..">AOCWAT</a> 2026</h1>
+<a href="javascript:[...document.getElementsByTagName('details')].at(-1).scrollIntoView()">[go to last puzzle]</a> or <a href="..">[go back]</a>
+<br />
+<br />
+<details open>
+    <summary>Day <glow>1</glow>: Dusty Shed</summary>
+    Conveniently, last year's day 8 puzzle also involved finding the largest three groups,
+    so I was able to adapt that code. The only issue I encountered was forgetting that I
+    put the input file in memory at address 0, so when I tried to store my numbers there I
+    got ridiculous values.
+    <wasm day="1" part="1"></wasm>
+    The second part was basically the exact same, only new thing was a check for groups of 0
+    so I didn't claim 1, 2, and 3 as the smallest groups
+    <wasm day="1" part="2"></wasm>
+</details>
+<!-- note to self: update the star count on the index -->
+<div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
