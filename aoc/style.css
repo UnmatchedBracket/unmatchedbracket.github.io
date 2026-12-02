@@ -23,6 +23,12 @@ pre {
     background-color: #10101a;
 }
 
+code {
+    border: 1px solid #333340;
+    /* padding: 3px; */
+    background-color: #10101a;
+}
+
 wasm {
     display: block;
     margin-top: 0.4em;
