@@ -32,7 +32,7 @@
     So, I could just count how many of each color command was present, and play them back in r-v-b-g-y-o order.
     <wasm day="2" part="2"></wasm>
 </details>
-<details open>
+<details>
     <summary>Day <glow>3</glow>: Foggy Forest</summary>
     Got to do some more robbery from last year's day 4 for the grid reader!
     Once the input was loaded into memory, looping through all possible squares
@@ -42,6 +42,19 @@
     Thanks to the magic of WASM, even adding a new inner loop for how much to shift the corners in a circle
     was still fast (once I fixed an accidental infinite loop ._.)
     <wasm day="3" part="2"></wasm>
+</details>
+<details open>
+    <summary>Day <glow>4</glow>: Perilous Pier</summary>
+    The theoretical method for this one wasn't hard to find - assume a pattern of length 1 will work, fill in a pattern with values from the barcode, retry with one more length if any value conflicted.
+    Did have some errors along the way, regardless:
+    <ul>
+        <li>When reading in the barcodes, I stored the length and contents. However, I didn't correctly set the write pointer for new rows and ended up clobbering the length with the barcode contents instead.</li>
+        <li>Once I had everything written, I looped through every barcode. I read its length, and then promptly forgot it was a number and not a pointer and so used it as such, resulting in odd-sized rows.</li>
+    </ul>
+    Buuuuut it all worked out :D
+    <wasm day="4" part="1"></wasm>
+    This was probably one of the easiest part 1 -> 2 conversions of all time: just ignore newlines (and adjust a few things to handle bigger lines).
+    <wasm day="4" part="2"></wasm>
 </details>
 <!-- note to self: update the star count on the index -->
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
