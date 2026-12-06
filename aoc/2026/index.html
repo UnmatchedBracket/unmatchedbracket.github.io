@@ -43,7 +43,7 @@
     was still fast (once I fixed an accidental infinite loop ._.)
     <wasm day="3" part="2"></wasm>
 </details>
-<details open>
+<details>
     <summary>Day <glow>4</glow>: Perilous Pier</summary>
     The theoretical method for this one wasn't hard to find - assume a pattern of length 1 will work, fill in a pattern with values from the barcode, retry with one more length if any value conflicted.
     Did have some errors along the way, regardless:
@@ -55,6 +55,15 @@
     <wasm day="4" part="1"></wasm>
     This was probably one of the easiest part 1 -> 2 conversions of all time: just ignore newlines (and adjust a few things to handle bigger lines).
     <wasm day="4" part="2"></wasm>
+</details>
+<details open>
+    <summary>Day <glow>5</glow>: Rhythmic Factory</summary>
+    This one was a bit of a pain, but not too hard. I maybe could have done <a href="https://en.wikipedia.org/wiki/Binary-coded_decimal">BCD</a>, but it seemed easier to just store the cook time as a normal number.
+    <br/>
+    The replacement button (the most difficult) is done with essentially a do-while stepping through the digits of the cook time, adding the same digit to the result if it's the same and adding the replaced digit if it's not.
+    <wasm day="5" part="1"></wasm>
+    Part 2 wasn't too hard to convert - I was already writing every number to memory to avoid duplicates, so I was able to turn those numbers into a queue and do a search through the fancy microwave space that way.
+    <wasm day="5" part="2"></wasm>
 </details>
 <!-- note to self: update the star count on the index -->
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
