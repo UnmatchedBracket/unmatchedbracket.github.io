@@ -56,7 +56,7 @@
     This was probably one of the easiest part 1 -> 2 conversions of all time: just ignore newlines (and adjust a few things to handle bigger lines).
     <wasm day="4" part="2"></wasm>
 </details>
-<details open>
+<details>
     <summary>Day <glow>5</glow>: Rhythmic Factory</summary>
     This one was a bit of a pain, but not too hard. I maybe could have done <a href="https://en.wikipedia.org/wiki/Binary-coded_decimal">BCD</a>, but it seemed easier to just store the cook time as a normal number.
     <br/>
@@ -64,6 +64,54 @@
     <wasm day="5" part="1"></wasm>
     Part 2 wasn't too hard to convert - I was already writing every number to memory to avoid duplicates, so I was able to turn those numbers into a queue and do a search through the fancy microwave space that way.
     <wasm day="5" part="2"></wasm>
+</details>
+<details open>
+    <summary>Day <glow>6</glow>: Obscured Airfield</summary>
+    This one seemed like it would be horrid to do at first, but I realized that walking the graph from a corner could get me to the center without caring where anything else is.
+    <br/>
+    Starting with a couple nodes in the corner:
+    <pre>
+  a (undefined for now)
+  bc....
+  d.....
+  ......
+  ......</pre>
+    I can crawl down the edge one tile at a time by finding two nodes:
+    <ul>
+        <li><glow>X</glow> is the neighbor <code>c</code> and <code>d</code> share that isn't <code>b</code></li>
+        <li><glow>Y</glow> is the neighbor <code>d</code> has that isn't <code>b</code> or <code>X</code></li>
+    </ul>
+    <pre>
+  a
+  bc....
+  d<glow>X</glow>....  
+  <glow>Y</glow>.....
+  ......</pre>
+    and then shifting the whole thing down.
+    <br/>
+    After 20 steps, I navigate <i>into</i> the grid using those same node references:
+    <pre>
+  a.....
+  bc....
+  d.....</pre>
+    to find three more nodes:
+    <ul>
+        <li><glow>X</glow> is the neighbor <code>a</code> and <code>c</code> share that isn't <code>b</code></li>
+        <li><glow>Y</glow> is the neighbor <code>d</code> and <code>c</code> share that isn't <code>b</code></li>
+        <li><glow>Z</glow> is the neighbor <code>c</code> has that isn't <code>X</code>, <code>Y</code> or <code>b</code></li>
+    </ul>
+    <pre>
+  a<glow>X</glow>....
+  bc<glow>Z</glow>...
+  d<glow>Y</glow>....</pre>
+    and then shift in with those new references.
+    <br/>
+    After 20 steps of the second part, the center cell is <code>b</code>.
+    <wasm day="6" part="1"></wasm>
+    Using the grid navigation methods from the first part, I can do a search of the grid for nodes <code>1</code>, <code>2</code> and <code>3</code>.
+    <br/>
+    I do this from each corner, and treating each of the two sides as the "top" side, and if the "anchor" nodes are in the right relative positions, I know the grid is in the right position. I can then find <code>2026</code>, and shift it based on where <code>1</code> is.
+    <wasm day="6" part="2"></wasm>
 </details>
 <!-- note to self: update the star count on the index -->
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
