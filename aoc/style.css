@@ -8,6 +8,9 @@ html, body {
     background-color: #0f0f23;
     color: #cccccc;
     font-size: 14pt;
+    margin: 0;
+    padding: 6px;
+    box-sizing: border-box;
 }
 
 @font-face {
@@ -83,6 +86,7 @@ run {
     background-color: transparent;
     cursor: pointer;
     font-weight: inherit;
+    user-select: none;
 }
 
 run:hover:not(:active) {
@@ -92,6 +96,11 @@ run:hover:not(:active) {
 
 details:has(wasm) > summary {
     /* font-size: 3ch; */
+}
+
+details:has(wasm):open {
+    /* font-size: 3ch; */
+    margin-bottom: 1em;
 }
 
 details:has(wasm) > summary::before {

@@ -1,0 +1,3 @@
+Seed: nhvfdcbj
+Password start: 1241
+Password length: 16

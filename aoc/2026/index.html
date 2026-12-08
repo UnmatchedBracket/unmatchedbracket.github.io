@@ -1,7 +1,7 @@
 <!doctype html>
 <script src="../libwabt.js"></script>
-<script type="module" src="../script.js?magicrefreshtext"></script>
-<link rel="stylesheet" href="../style.css?magicrefreshtext">
+<script type="module" src="../script.js?mewhenrefresh"></script>
+<link rel="stylesheet" href="../style.css?mewhenrefresh">
 <title>AoC WAT 2026</title>
 
 <h1><a href="..">AOCWAT</a> 2026</h1>
@@ -65,7 +65,7 @@
     Part 2 wasn't too hard to convert - I was already writing every number to memory to avoid duplicates, so I was able to turn those numbers into a queue and do a search through the fancy microwave space that way.
     <wasm day="5" part="2"></wasm>
 </details>
-<details open>
+<details>
     <summary>Day <glow>6</glow>: Obscured Airfield</summary>
     This one seemed like it would be horrid to do at first, but I realized that walking the graph from a corner could get me to the center without caring where anything else is.
     <br/>
@@ -113,7 +113,7 @@
     I do this from each corner, and treating each of the two sides as the "top" side, and if the "anchor" nodes are in the right relative positions, I know the grid is in the right position. I can then find <code>2026</code>, and shift it based on where <code>1</code> is.
     <wasm day="6" part="2"></wasm>
 </details>
-<details open>
+<details>
     <summary>Day <glow>7</glow>: Lava Flows</summary>
     With WASM lacking a string type, I wasn't looking forward to doing comparisons on them. Fortunately, after some fiddling around in Python, I found that <code>sum((ascii+index*13)³)</code> produced a unique result for every value in my input.
     <br/>
@@ -122,6 +122,15 @@
     Soooooooooo part 2 is evil and I'm somewhat disinclined to try and do this one when people with much more powerful languages are still using <a href="https://en.wikipedia.org/wiki/Z3_Theorem_Prover">Z3</a> or <a href="https://en.wikipedia.org/wiki/NumPy">numpy</a> or other solvers.
     <br/>
     Maybe I'll come back to this one if I feel adventurous someday? idk
+</details>
+<details open>
+    <summary>Day <glow>8</glow>: Word Pass</summary>
+    This was a first for my WASMing project in that it needed a string output, not just numbers. I decided that WASM would place a string in memory and then tell the host where and how much to read.
+    <br/>
+    While I could have done this the obvious way of actually following the algorithm, I suspected (clued in by bsky/reddit) that a "work smarter not harder" strategy would be worth the effort here. So, I recursively calculate what group a number <i>would</i> be in, and check what would be at the position it came from. It's fast enough that I can just do it once for every character in the output string.
+    <wasm day="8" part="1" outputType="memstring"></wasm>
+    Ah, yep. The internet hast not betrayed me. I did need to upgrade some of the numbers in my code to 64-bit, but besides that it was smooth sailing. (and runs really fast too!)
+    <wasm day="8" part="2" outputType="memstring"></wasm>
 </details>
 <!-- note to self: update the star count on the index -->
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
