@@ -113,5 +113,15 @@
     I do this from each corner, and treating each of the two sides as the "top" side, and if the "anchor" nodes are in the right relative positions, I know the grid is in the right position. I can then find <code>2026</code>, and shift it based on where <code>1</code> is.
     <wasm day="6" part="2"></wasm>
 </details>
+<details open>
+    <summary>Day <glow>7</glow>: Lava Flows</summary>
+    With WASM lacking a string type, I wasn't looking forward to doing comparisons on them. Fortunately, after some fiddling around in Python, I found that <code>sum((ascii+index*13)³)</code> produced a unique result for every value in my input.
+    <br/>
+    Once I could refer to locations, solving was a matter of recursion, with the optimization of changing a record to a static location once it's solved.
+    <wasm day="7" part="1"></wasm>
+    Soooooooooo part 2 is evil and I'm somewhat disinclined to try and do this one when people with much more powerful languages are still using <a href="https://en.wikipedia.org/wiki/Z3_Theorem_Prover">Z3</a> or <a href="https://en.wikipedia.org/wiki/NumPy">numpy</a> or other solvers.
+    <br/>
+    Maybe I'll come back to this one if I feel adventurous someday? idk
+</details>
 <!-- note to self: update the star count on the index -->
 <div><br /></div> <!-- if the br isn't in a div it doesn't do anything apparently -->
